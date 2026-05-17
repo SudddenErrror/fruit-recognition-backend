@@ -5,6 +5,7 @@ from schemas.fruits import FruitCreate, FruitRead, FruitUpdate
 from sqlmodel import select
 from models.fruits import Fruit
 from core.security import verify_token
+from typing import List
 
 router = APIRouter(prefix='/fruits')
 
@@ -39,6 +40,18 @@ async def create_fruit(
     await session.commit()
     await session.refresh(fruit_db)
     return fruit_db
+
+
+@router.post('/bulk')
+async def create_fruits_bulk(
+    fruits: List[FruitCreate],
+    session: SessionDep,
+    token_verified: str = Depends(verify_token)
+):
+    fruits_db = [Fruit.model_validate(f) for f in fruits]
+    session.add_all(fruits_db)
+    await session.commit()
+    return fruits_db
 
 
 @router.patch('/{fruit_name}')
