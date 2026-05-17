@@ -2,8 +2,8 @@ from typing import Optional, List
 from datetime import datetime, timezone
 from sqlmodel import Field, Relationship
 
-from schemas.nutrients import NutrientBase
-from models.fruit_nutrient_link import FruitNutrientLink
+from src.schemas.nutrients import NutrientBase
+from src.models.fruit_nutrient_link import FruitNutrientLink
 
 
 class Nutrient(NutrientBase, table=True):
