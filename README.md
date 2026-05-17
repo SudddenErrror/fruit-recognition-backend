@@ -15,3 +15,5 @@
 3. `прописать url для БД в alembic.ini (postgresql+psycopg2)`
 4. `alembic upgrade head`
 5. `py src/main.py`
+
+### Для работы PLU сканера необходимо скачать [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki) и указать путь в `src/inference/plu_scanner.py`
