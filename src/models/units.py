@@ -2,7 +2,7 @@ from typing import Optional, List
 from datetime import datetime, timezone
 from sqlmodel import Field, Relationship
 
-from schemas.units import UnitBase
+from src.schemas.units import UnitBase
 
 class Unit(UnitBase, table=True):
     __tablename__ = 'units'
