@@ -64,8 +64,8 @@ SQLAlchemy==2.0.45
 sqlmodel==0.0.31
 starlette==0.50.0
 sympy==1.14.0
-torch==2.9.1+cu130
-torchvision==0.24.1+cu130
+torch
+torchvision
 typer==0.21.0
 typing-inspection==0.4.2
 typing_extensions==4.15.0
